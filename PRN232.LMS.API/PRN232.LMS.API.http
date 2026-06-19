@@ -1,0 +1,54 @@
+@host = http://localhost:8082
+@accessToken = paste-access-token-here
+@refreshToken = paste-refresh-token-here
+
+### Login as admin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+### Refresh token
+POST {{host}}/api/auth/refresh-token
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### JSON, query binding, header binding, paging and field selection
+GET {{host}}/api/v1/students?search=nguyen&sort=studentCode&page=1&size=5&fields=studentId,studentCode,fullName
+Accept: application/json
+X-Request-Id: lab2-http-file
+
+### XML content negotiation
+GET {{host}}/api/v1/students/1
+Accept: application/xml
+
+### API version 2
+GET {{host}}/api/v2/students?size=2
+Accept: application/json
+
+### Nested resource
+GET {{host}}/api/courses/1/students?size=5
+Accept: application/json
+
+### Protected create endpoint
+POST {{host}}/api/v1/students
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "studentCode": "SE19886",
+  "fullName": "Nguyen Van An",
+  "email": "an.nguyen@fpt.edu.vn",
+  "phone": "0901234567",
+  "dateOfBirth": "2000-01-01"
+}
+
+### Admin-only endpoint
+DELETE {{host}}/api/v1/subjects/10
+Authorization: Bearer {{accessToken}}
